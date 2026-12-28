@@ -10,8 +10,6 @@ from telegram.ext import (
 
 TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_ID = int(os.environ["ADMIN_ID"])
-PORT = int(os.environ.get("PORT", 10000))
-RENDER_URL = os.environ["RENDER_EXTERNAL_URL"].rstrip("/")
 
 CATEGORIES = {
     "trading": "📊 مجموعات التداول",
@@ -126,10 +124,4 @@ app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("addgroup", addgroup))
 app.add_handler(CallbackQueryHandler(buttons))
 
-
-app.run_webhook(
-    listen="0.0.0.0",
-    port=PORT,
-    url_path=TOKEN,
-    webhook_url=f"{RENDER_URL}/{TOKEN}"
-)
+app.run_polling()
